@@ -10,6 +10,18 @@
     });
   }
 
+
+  /* Mobile : le bandeau supérieur remonte pour ne laisser que le sommaire visible */
+  var aside=document.querySelector('aside'), navEl=document.querySelector('aside nav');
+  function setTop(){
+    if(!aside||!navEl) return;
+    if(window.matchMedia('(max-width: 960px)').matches){
+      aside.style.setProperty('--aside-top', -(aside.offsetHeight - navEl.offsetHeight - 1) + 'px');
+    } else { aside.style.removeProperty('--aside-top'); }
+  }
+  setTop(); window.addEventListener('resize',setTop); window.addEventListener('load',setTop);
+  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(setTop);
+
   /* Thème clair / sombre */
   document.querySelectorAll('[data-theme-toggle]').forEach(function(btn){
     btn.addEventListener('click',function(){

@@ -182,14 +182,17 @@ nav{margin-top:1.8rem}
 .more-btn:hover, .reveal:hover{color:var(--garance); border-color:var(--garance)}
 .reveal{margin-top:.2rem; font-size:.85rem}
 @media (max-width:960px){
-  html{scroll-padding-top:3.2rem}
-  aside{display:contents}
-  aside > *{grid-column:1}
-  .name{margin-top:1.6rem; font-size:2.1rem}
-  aside nav{position:sticky; top:0; z-index:10; background:var(--paper); margin:1.2rem -1.25rem 0; padding:0 1.25rem; border-bottom:1px solid var(--rule); overflow:visible}
-  nav ol{overflow-x:auto; scrollbar-width:none; border-top:0; border-bottom:0; -webkit-overflow-scrolling:touch}
+  html{scroll-padding-top:2.75rem}
+  /* La colonne d'identité devient un bandeau qui remonte jusqu'à ne laisser visible que le sommaire */
+  aside{position:-webkit-sticky; position:sticky; top:var(--aside-top,0px); z-index:10; background:var(--paper);
+        padding:1.6rem 0 0; margin:0 -1.25rem; padding-left:1.25rem; padding-right:1.25rem; border-bottom:1px solid var(--rule)}
+  .mobile-theme{order:0; align-self:flex-start; margin:.9rem 0 0}
+  aside nav{order:1; margin-top:1rem; overflow:visible}
+  .name{font-size:2.1rem}
+  nav ol{overflow-x:auto; scrollbar-width:none; border-top:1px solid var(--rule); border-bottom:0; -webkit-overflow-scrolling:touch}
   nav ol::-webkit-scrollbar{display:none}
   nav a{white-space:nowrap; padding:.7rem 0; font-size:.95rem}
-  .sec-head{top:2.75rem}
+  .sec-head{position:-webkit-sticky; top:2.75rem}
   section{padding-top:2.6rem}
+}
 }
