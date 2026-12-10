@@ -174,3 +174,22 @@ nav a{padding:.38rem 0; font-size:.96rem; line-height:1.3}
 nav{margin-top:1.8rem}
 @media (max-width:960px){ aside{overflow:visible} }
 .aside-foot{padding-top:1.2rem}
+
+/* --- Navigation : titres de section fixes, sommaire fixe sur mobile --- */
+.sec-head{position:sticky; top:0; z-index:5; background:var(--paper); padding-top:.9rem}
+.inv.collapsed > li.extra{display:none}
+.more-btn, .reveal{font-family:var(--mono); font-size:.78rem; background:var(--paper-2); color:var(--pastel); border:1px solid var(--rule); border-radius:2px; padding:.45rem .8rem; cursor:pointer; margin-top:1rem}
+.more-btn:hover, .reveal:hover{color:var(--garance); border-color:var(--garance)}
+.reveal{margin-top:.2rem; font-size:.85rem}
+@media (max-width:960px){
+  html{scroll-padding-top:3.2rem}
+  aside{display:contents}
+  aside > *{grid-column:1}
+  .name{margin-top:1.6rem; font-size:2.1rem}
+  aside nav{position:sticky; top:0; z-index:10; background:var(--paper); margin:1.2rem -1.25rem 0; padding:0 1.25rem; border-bottom:1px solid var(--rule); overflow:visible}
+  nav ol{overflow-x:auto; scrollbar-width:none; border-top:0; border-bottom:0; -webkit-overflow-scrolling:touch}
+  nav ol::-webkit-scrollbar{display:none}
+  nav a{white-space:nowrap; padding:.7rem 0; font-size:.95rem}
+  .sec-head{top:2.75rem}
+  section{padding-top:2.6rem}
+}
